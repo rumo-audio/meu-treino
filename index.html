@@ -413,7 +413,7 @@ function cardLiberacao(){
   if(S.liberada === true){
     return '<div class="okline">✓ Multiestação liberada para o seu peso. <button class="link" data-act="lib" data-v="null">mudar</button></div>';
   }
-  const txt = '<p class="small" style="margin-top:4px">Pergunte na administração qual é o <b>peso máximo do usuário</b> da multiestação Movement W8 (tem o selo W8 na torre). A Movement não publica esse número para a W8; a W9, da mesma linha, aceita até 100 kg. Confira também a etiqueta do banco, da esteira e do elíptico.</p>';
+  const txt = '<p class="small" style="margin-top:4px">Pergunte na administração qual é o <b>peso máximo do usuário</b> da multiestação Movement W8 (tem o selo W8 na torre). Não achei esse número publicado para a W8; o manual da W9, da mesma linha, indica até 100 kg. Confira também a etiqueta do banco, da esteira e do elíptico.</p>';
   if(S.liberada === false){
     return '<div class="card alert"><h2>Multiestação ainda não liberada</h2>'+
       '<p class="small">Hoje faça só os exercícios sem máquina (1, 5, 6 e 7) e complete com 20–30 min de esteira ou elíptico. Isso já é um treino válido.</p>'+txt+
