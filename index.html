@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121214">
+<meta name="description" content="Treino A com a execução de cada exercício na multiestação Movement W8.">
+<title>Meu Treino</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#121214;--card:#1c1c21;--card2:#26262c;--line:#34343c;--ink:#f4f2ee;--mut:#aba79f;
+  --acc:#ff7a1a;--acc-ink:#1a1006;--acc-soft:#3a2414;--ok:#43c383;--ok-soft:#173526;--warn:#f3c14b;--warn-soft:#3a3016;
+  --r:18px;--nav:64px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+h1,h2,h3,p{margin:0}
+img{max-width:100%;display:block}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px calc(var(--nav) + 110px)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:1.75rem;line-height:1.15}
+.sub{color:var(--mut);font-size:.95rem;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card h2{font-size:1.12rem;margin-bottom:6px}
+.muted{color:var(--mut)}
+.small{font-size:.88rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:48px;padding:0 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ok{background:var(--ok-soft);border-color:#2b6b4a;color:#c8f3dc}
+.btn.full{width:100%}
+.btn.sm{min-height:40px;padding:0 12px;font-size:.9rem}
+.link{color:var(--acc);font-weight:700;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--ink)}
+.chip.acc{background:var(--acc-soft);border-color:#6b3a17;color:#ffc79b}
+.chip.warn{background:var(--warn-soft);border-color:#6a5520;color:#ffe2a0}
+.chip.ok{background:var(--ok-soft);border-color:#2b6b4a;color:#bff0d5}
+.today{border-color:#6b3a17;background:linear-gradient(180deg,#2a1a10,var(--card))}
+.today .big{font-size:1.3rem;font-weight:800;margin:2px 0 4px}
+.alert{border-color:#6a5520;background:var(--warn-soft)}
+.alert h2{color:#ffe2a0}
+.okcard{border-color:#2b6b4a;background:var(--ok-soft)}
+ul.clean{list-style:none;padding:0;margin:8px 0 0}
+ul.clean li{margin:6px 0}
+.check{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.box{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--mut);display:grid;place-items:center;font-size:18px;font-weight:900}
+.check.on .box{background:var(--ok);border-color:var(--ok);color:#06150d}
+.check.on .lbl{color:var(--mut);text-decoration:line-through}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 10px}
+.sec-title h2{font-size:1.05rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.ex{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:10px;min-height:92px}
+.ex .th{flex:none;width:84px;height:72px;border-radius:12px;overflow:hidden;background:#000}
+.ex .th img{width:100%;height:100%;object-fit:cover}
+.ex .info{flex:1;min-width:0}
+.ex .nm{font-weight:800;font-size:1.02rem;line-height:1.2}
+.ex .ds{color:var(--mut);font-size:.88rem;margin-top:2px}
+.ex .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:900}
+.ex.done{border-color:#2b6b4a}
+.ex.done .num{background:var(--ok)}
+.ex.skip{opacity:.55}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--mut)}
+.dot.on{background:var(--ok);border-color:var(--ok)}
+.chev{color:var(--mut);font-size:1.4rem;flex:none}
+.hint{font-size:.9rem;color:var(--mut);margin:-2px 2px 10px}
+label.f{display:block;font-weight:700;font-size:.92rem;margin:12px 0 6px}
+input.t,textarea.t{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}
+textarea.t{min-height:80px;resize:vertical}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.scale button{min-height:48px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:800;font-size:1rem}
+.scale button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#17171a;border-top:1px solid var(--line);display:flex;z-index:10}
+.nav button{flex:1;font-weight:800;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.85rem}
+.nav button .i{font-size:1.35rem;line-height:1}
+.nav button.on{color:var(--acc)}
+/* detalhe */
+.sheet{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:20;-webkit-overflow-scrolling:touch}
+.sheet .bar{position:sticky;top:0;z-index:2;background:rgba(18,18,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px}
+.sheet .bar .pos{color:var(--mut);font-weight:700;font-size:.9rem}
+.sheet .in{max-width:640px;margin:0 auto;padding:14px 16px 150px}
+.sheet h1{font-size:1.55rem;margin:4px 0 8px}
+.blk{margin-top:18px}
+.blk>h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:8px}
+.ph{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.ph.tall img{max-height:62vh;width:auto;margin:0 auto}
+.legend{list-style:none;padding:0;margin:8px 0 0}
+.legend li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.legend .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;border:2px solid #fff;display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.two{display:grid;grid-template-columns:1fr;gap:10px}
+.placa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}
+.placa img{width:100%;max-width:420px;margin:0 auto;border-radius:10px}
+.placa p{font-size:.92rem;margin-top:8px}
+.flip{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:3/2}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.flip img.f1{opacity:0}
+.flip.alt img.f1{opacity:1}
+.flip .tag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:.78rem;font-weight:700;padding:3px 8px;border-radius:999px}
+.flip .tag2{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:.78rem;font-weight:700;padding:3px 8px;border-radius:999px}
+ol.steps{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.9rem;color:var(--acc)}
+ul.err{margin:6px 0 0;padding-left:0;list-style:none}
+ul.err li{position:relative;padding:6px 0 6px 30px}
+ul.err li::before{content:"✕";position:absolute;left:4px;top:6px;color:#ff8a8a;font-weight:900}
+ul.dot2{margin:6px 0 0;padding-left:20px}
+ul.dot2 li{margin:4px 0}
+.video{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video iframe{display:block;width:100%;border:0}
+.video.v iframe{aspect-ratio:9/16;max-height:72vh}
+.video.h iframe{aspect-ratio:16/9}
+.vbtn{width:100%;min-height:64px;border-radius:14px;background:var(--card2);border:1px dashed var(--mut);font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+.sets{display:flex;gap:8px;flex-wrap:wrap}
+.setb{flex:1;min-width:92px;min-height:56px;border-radius:14px;background:var(--card2);border:2px solid var(--line);font-weight:800}
+.setb.on{background:var(--ok-soft);border-color:var(--ok);color:#c8f3dc}
+.rest{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.next{margin-top:22px}
+.warnline{background:var(--warn-soft);border:1px solid #6a5520;color:#ffe2a0;border-radius:14px;padding:12px;margin-top:10px;font-size:.95rem}
+.okline{background:var(--ok-soft);border:1px solid #2b6b4a;color:#c8f3dc;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:.92rem}
+/* timer */
+.timer{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 10px);z-index:40;background:#24170d;border:2px solid var(--acc);border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:620px;margin:0 auto}
+.timer .tt{flex:1;min-width:0}
+.timer .tl{font-size:.8rem;color:#ffc79b;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer .tv{font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05}
+.timer.fim{background:#123222;border-color:var(--ok)}
+.timer.fim .tl{color:#bff0d5}
+.prog{height:6px;border-radius:6px;background:#3a2414;margin-top:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 96px);background:#f4f2ee;color:#121214;font-weight:800;padding:10px 16px;border-radius:12px;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.week{list-style:none;padding:0;margin:6px 0 0}
+.week li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.week li:last-child{border-bottom:0}
+.week .d{flex:none;width:52px;font-weight:900;color:var(--mut)}
+.week li.hoje .d{color:var(--acc)}
+.week li.hoje{background:linear-gradient(90deg,var(--acc-soft),transparent);border-radius:10px;padding-left:6px}
+.hist{list-style:none;padding:0;margin:6px 0 0}
+.hist li{padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hist li:last-child{border-bottom:0}
+.cred{font-size:.8rem;color:var(--mut);margin-top:8px}
+details.card summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";font-size:1.4rem;color:var(--acc)}
+details.card[open] summary::after{content:"–"}
+svg.plank{width:100%;height:auto;display:block;background:#0c0c0e}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet-root"></div>
+<div id="timer-root"></div>
+<div id="toast-root"></div>
+<input type="file" id="arquivo" accept="application/json,.json" hidden>
+<script>
+'use strict';
+/* ========= Conteúdo (Treino A da conversa de 26/10) ========= */
+const VID = {
+  sentar:{id:'UhmMYMzye0w',canal:'BlueFit · Leandro Twin',v:true},
+  puxada:{id:'hXZkW-OfWMg',canal:'BlueFit · Leandro Twin',v:true},
+  supino:{id:'djBHzKdpzf0',canal:'BlueFit · Leandro Twin',v:true},
+  remada:{id:'qmJAvUxV7_k',canal:'BlueFit · Leandro Twin',v:true},
+  desenv:{id:'AgBFYNWWQxg',canal:'BlueFit · Leandro Twin',v:true},
+  panturrilha:{id:'xxV8pFXECZs',canal:'Jarles Dias',v:false},
+  prancha:{id:'bCs9k1SKp5E',canal:'Praktika Academia',v:true},
+  esteira:{id:'95hMno4GE4c',canal:'BlueFit · Leandro Twin',v:true},
+  eliptico:{id:'T6jkShvVPtE',canal:'Smart Fit',v:false}
+};
+
+const AQUEC = {
+  id:'aquec', nome:'Aquecimento', dose:'10 min', tipo:'cardio',
+  local:'Esteira ou elíptico',
+  intro:'Caminhada no plano, sem correr e sem inclinação no primeiro dia. Se a caminhada incomodar joelho, tornozelo ou lombar, use o elíptico.',
+  demos:[{img:['img/demo-esteira-0.jpg','img/demo-esteira-1.jpg'],tag:'Esteira'},{img:['img/demo-eliptico-0.jpg','img/demo-eliptico-1.jpg'],tag:'Elíptico'}],
+  passos:[
+    'Suba com a esteira parada e prenda o clipe de segurança na roupa.',
+    'Comece na velocidade mais baixa. Olhe para a frente, passos naturais, braços soltos.',
+    'A cada 2–3 minutos, aumente um pouco o ritmo, sem passar do moderado: dá para falar frases curtas, mas não cantar.',
+    'Segure no apoio só para se equilibrar, sem se pendurar.',
+    'Beba água antes e durante.'
+  ],
+  passosB:{titulo:'No elíptico',itens:['Pés inteiros nos pedais e joelhos alinhados com os pés.','Tronco reto, segurando as alavancas, movimento suave e sem pressa.']},
+  erros:['Correr ou usar inclinação no primeiro dia.','Segurar o apoio com força e deixar o corpo pendurado.'],
+  videos:['esteira','eliptico'],
+  timer:600
+};
+
+const FORCA = [
+  {
+    id:'sentar', nome:'Sentar e levantar do banco', dose:'2 × 8–10', series:2, maquina:false,
+    local:'Banco reto ou cadeira firme', fotoOnde:'img/banco.jpg',
+    onde:'Use o banco reto da academia ou uma cadeira firme encostada na parede. Antes, confira se não balança.',
+    demo:['img/demo-sentar-0.jpg','img/demo-sentar-1.jpg'], demoNota:'Na foto ele segura halteres; no seu caso é sem peso.',
+    passos:[
+      'Fique em pé de costas para o banco, pés na largura do quadril e um pouco à frente.',
+      'Estique os braços para a frente para se equilibrar.',
+      'Leve o quadril para trás e desça devagar (cerca de 3 segundos) até encostar no banco, sem se jogar.',
+      'Incline o tronco um pouco para a frente, empurre o chão com o pé inteiro e suba sem dar impulso.',
+      'Solte o ar ao subir.'
+    ],
+    erros:['Joelhos caindo para dentro.','Despencar no banco.','Subir com impulso ou balançando o corpo.'],
+    carga:'sem peso', video:'sentar'
+  },
+  {
+    id:'puxada', nome:'Puxada alta pela frente', dose:'2 × 10–12', series:2, maquina:true,
+    local:'W8 · estação principal · barra de cima',
+    foto:'img/w8-puxada.jpg', legenda:['Barra da puxada','Rolo para prender as coxas'],
+    placa:'img/placa-puxada.jpg',
+    onde:'Na puxada você senta virado para a torre de pesos, ao contrário do supino, como mostra o desenho da placa. As coxas ficam presas embaixo do rolo que fica logo abaixo do encosto.',
+    ajuste:['Pino do peso: comece leve, na 1ª ou 2ª placa.','A primeira série serve de teste: se ficar fácil demais, suba uma placa na segunda.'],
+    demo:['img/demo-puxada-0.jpg','img/demo-puxada-1.jpg'], demoNota:'Demonstração em outra máquina; o movimento é o mesmo.',
+    passos:[
+      'Em pé, de frente para a torre, segure a barra com as mãos um pouco mais abertas que os ombros, palmas para a frente.',
+      'Sente trazendo a barra junto e prenda as coxas embaixo do rolo.',
+      'Peito alto e tronco levemente inclinado para trás.',
+      'Puxe a barra pela frente até a parte alta do peito, levando os cotovelos para baixo e para trás. Solte o ar ao puxar.',
+      'Suba devagar (2–3 segundos) até esticar os braços, sem deixar as placas baterem.',
+      'Para sair, fique em pé segurando a barra e deixe as placas descerem devagar.'
+    ],
+    erros:['Puxar atrás da nuca. Nunca faça.','Balançar o tronco para ajudar.','Encolher os ombros até as orelhas.'],
+    carga:'ex.: 2 placas', video:'puxada'
+  },
+  {
+    id:'supino', nome:'Supino sentado na máquina', dose:'2 × 10–12', series:2, maquina:true,
+    local:'W8 · estação principal · braços de empurrar',
+    foto:'img/w8-supino.jpg', legenda:['Pegadores','Encosto'],
+    placa:'img/placa-supino.jpg',
+    onde:'Na estação principal, sente com as costas no encosto, virado para fora da torre, como no desenho da placa.',
+    ajuste:['Os pegadores devem ficar na altura do meio do peito. Se ficarem acima, sente sobre um colchonete dobrado.','Pino do peso: comece leve, na 1ª ou 2ª placa. A primeira série é de teste.'],
+    demo:['img/demo-supino-0.jpg','img/demo-supino-1.jpg'], demoNota:'Demonstração em outra máquina; o movimento é o mesmo.',
+    passos:[
+      'Costas e cabeça apoiadas no encosto, pés firmes no chão.',
+      'Segure os pegadores na altura do meio do peito.',
+      'Empurre para a frente soltando o ar, até quase esticar os braços, sem travar os cotovelos.',
+      'Volte devagar (2–3 segundos) até sentir um leve alongamento no peito, sem deixar as placas baterem.'
+    ],
+    erros:['Tirar as costas do encosto.','Travar os cotovelos no fim.','Subir os ombros ou prender a respiração.'],
+    carga:'ex.: 2 placas', video:'supino'
+  },
+  {
+    id:'remada', nome:'Remada baixa no cabo', dose:'2 × 10–12', series:2, maquina:true,
+    local:'W8 · polia de baixo com chapa para os pés',
+    foto:'img/w8-remada.jpg', legenda:['Chapa para os pés','Polia de baixo (prenda o puxador aqui)','Barra curta (puxador)'],
+    placa:'img/placa-remada.jpg',
+    onde:'Na base da torre fica a polia de baixo com a chapa xadrez. Pela placa, você senta no chão de frente para a torre, com os pés na chapa.',
+    ajuste:['Prenda o puxador na polia de baixo com o mosquetão. Se houver triângulo, use; se não, a barra curta.','Pino do peso: comece leve, na 1ª ou 2ª placa.','Se a lombar arredondar sentado no chão, sente sobre um colchonete dobrado e dobre mais os joelhos.','Para sentar e levantar do chão, apoie as mãos na estrutura da máquina, sem pressa.'],
+    demo:['img/demo-remada-0.jpg','img/demo-remada-1.jpg'], demoNota:'Na foto ele senta num banco baixo; na sua máquina é no chão (ou sobre um colchonete).',
+    passos:[
+      'Sente de frente para a torre, pés na chapa, joelhos levemente dobrados.',
+      'Segure o puxador com os braços esticados, peito alto, ombros para trás e para baixo.',
+      'Puxe até a barriga levando os cotovelos para trás, perto do corpo, e junte as escápulas. Solte o ar ao puxar.',
+      'Volte devagar esticando os braços, sem levar o tronco para a frente.'
+    ],
+    erros:['Jogar o tronco para trás para puxar.','Arredondar as costas.','Puxar só com os braços, sem juntar as escápulas.'],
+    carga:'ex.: 2 placas', video:'remada'
+  },
+  {
+    id:'desenv', nome:'Desenvolvimento sentado com halteres', dose:'2 × 8–10', series:2, maquina:false,
+    local:'Halteres coloridos + banco reto', fotoOnde:'img/halteres.jpg', fotoOndeTall:true,
+    onde:'Use os halteres coloridos do suporte. Sente no banco reto ou em um banco com encosto, se houver.',
+    ajuste:['Comece pelo par mais leve. Ele precisa permitir 8–10 repetições boas, sobrando 3–4.'],
+    demo:['img/demo-desenv-0.jpg','img/demo-desenv-1.jpg'],
+    passos:[
+      'Sente com os pés firmes, coluna alta e abdômen firme.',
+      'Halteres na altura dos ombros, palmas para a frente ou levemente viradas uma para a outra, cotovelos um pouco à frente do corpo.',
+      'Empurre para cima soltando o ar, sem bater um halter no outro e sem travar os cotovelos.',
+      'Desça devagar até a altura dos ombros.'
+    ],
+    erros:['Arquear a lombar.','Descer rápido.','Dar impulso com as pernas.'],
+    aviso:'Pare se o ombro incomodar.',
+    carga:'ex.: par amarelo', video:'desenv'
+  },
+  {
+    id:'panturrilha', nome:'Panturrilha em pé', dose:'2 × 12–15', series:2, maquina:false,
+    local:'Espaldar ou parede (para apoiar as mãos)', fotoOnde:'img/espaldar.jpg', fotoOndeTall:true,
+    onde:'Fique de frente para o espaldar (a escada de madeira na parede) ou para uma parede lisa e apoie as mãos para se equilibrar.',
+    demo:['img/demo-panturrilha-0.jpg','img/demo-panturrilha-1.jpg'], demoNota:'Na foto ele segura halteres; no seu caso é sem peso, com as mãos apoiadas.',
+    passos:[
+      'Pés na largura do quadril, mãos apoiadas.',
+      'Suba na ponta dos pés devagar, o mais alto que conseguir, soltando o ar.',
+      'Segure 1 segundo lá em cima.',
+      'Desça devagar até o calcanhar encostar no chão.'
+    ],
+    erros:['Subir rápido, quicando.','Deixar o tornozelo virar para fora.','Dobrar os joelhos para ajudar.'],
+    carga:'sem peso', video:'panturrilha'
+  },
+  {
+    id:'prancha', nome:'Prancha inclinada na parede', dose:'2 × 20–30 s', series:2, maquina:false,
+    local:'Parede livre ou espaldar', svg:true,
+    onde:'Use uma parede livre ou o espaldar.',
+    passos:[
+      'Fique de frente para a parede, a cerca de um passo e meio.',
+      'Apoie os antebraços (ou as mãos) na parede, na altura dos ombros.',
+      'Afaste os pés até o corpo formar uma linha reta da cabeça aos calcanhares.',
+      'Contraia o abdômen e o bumbum. Respire normalmente, sem prender o ar.',
+      'Segure de 20 a 30 segundos.'
+    ],
+    erros:['Quadril para trás (bumbum empinado) ou barriga caindo.','Prender a respiração.','Ombros encolhidos.'],
+    hold:30, carga:'ex.: 25 s', video:'prancha'
+  }
+];
+
+const DESAC = {
+  id:'desac', nome:'Desaceleração e alongamento', dose:'5–8 min', tipo:'desac',
+  local:'Esteira ou elíptico + parede',
+  intro:'3 a 5 minutos de caminhada ou elíptico bem leve. Depois, alongamentos leves de 20 a 30 segundos cada, sem forçar.',
+  demos:[{img:['img/demo-along-panturrilha-0.jpg','img/demo-along-panturrilha-1.jpg'],tag:'Panturrilha'},{img:['img/demo-along-costas-0.jpg','img/demo-along-costas-1.jpg'],tag:'Costas'}],
+  passos:[
+    'Panturrilha: mãos na parede, uma perna atrás com o calcanhar no chão e o joelho esticado. Troque de lado.',
+    'Peito: mão no batente da porta ou no espaldar, na altura do ombro, e gire o corpo devagar para o outro lado. Troque de lado.',
+    'Costas: braços esticados à frente, mãos juntas, e arredonde as costas como se abraçasse uma bola.'
+  ],
+  erros:['Forçar até doer.','Dar balanço no alongamento.'],
+  timer:30
+};
+
+const SEMANA = [
+  {t:'A',titulo:'Treino A',desc:'Aquecimento, força e desaceleração (45–55 min).'},
+  {t:'C',titulo:'Cardio leve',desc:'20–30 min de caminhada na esteira ou elíptico leve, e mobilidade leve.'},
+  {t:'R',titulo:'Descanso ativo',desc:'Caminhada leve de 15–25 min ou volta tranquila na quadra.'},
+  {t:'A',titulo:'Treino A',desc:'Repita o Treino A.'},
+  {t:'C',titulo:'Cardio moderado',desc:'25–35 min de esteira ou elíptico.'},
+  {t:'O',titulo:'Opcional',desc:'20–30 min leve e sombra de boxe sem saltos e sem impacto, se estiver bem.'},
+  {t:'D',titulo:'Descanso',desc:'Dia livre.'}
+];
+const PROG = {
+  1:'Semana 1: o plano começa abaixo do máximo, para o corpo se acostumar.',
+  2:'Semana 2: mantenha as cargas. Acrescente 1–2 repetições por série ou +5 min de cardio.',
+  3:'Semana 3: passe os quatro principais exercícios para 3 séries (botão “+ série”). Cardio de 30–40 min em dois dias.',
+  4:'Semana 4: aumente só uma coisa por vez: ou carga mínima, ou repetições, ou tempo. Nunca as três juntas.'
+};
+const SEM_MAQ = ['sentar','desenv','panturrilha','prancha'];
+
+/* ========= Estado ========= */
+const KEY = 'meu-treino-v1';
+const VAZIO = () => ({inicio:null, liberada:null, sessoes:{}, ultima:{}});
+function load(){
+  const raw = localStorage.getItem(KEY);
+  if(!raw) return VAZIO();
+  try{ return Object.assign(VAZIO(), JSON.parse(raw)); }
+  catch(e){ localStorage.setItem(KEY+'-backup-'+Date.now(), raw); return VAZIO(); }
+}
+let S = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('Não consegui salvar'); } }
+const z = n => String(n).padStart(2,'0');
+function iso(d){ d = d || new Date(); return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+function fromIso(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+const DIAS = ['dom','seg','ter','qua','qui','sex','sáb'];
+function dataBR(s){ const d = fromIso(s); return DIAS[d.getDay()]+' '+z(d.getDate())+'/'+z(d.getMonth()+1); }
+function novaSessao(){ return {sets:{}, carga:{}, check:{}, aquec:false, desac:false, cardio:'', dor:null, onde:'', nota:''}; }
+function ler(d){ return S.sessoes[d || iso()] || novaSessao(); }
+function escrever(d){ d = d || iso(); if(!S.sessoes[d]) S.sessoes[d] = novaSessao(); return S.sessoes[d]; }
+function planoHoje(){
+  if(!S.inicio) return null;
+  const dias = Math.round((fromIso(iso()) - fromIso(S.inicio)) / 86400000);
+  if(dias < 0) return {antes:true, falta:-dias};
+  const n = dias + 1, semana = Math.ceil(n/7), dSem = ((n-1)%7)+1;
+  return {n, semana, dSem, dia:SEMANA[dSem-1]};
+}
+function exPorId(id){ if(id==='aquec') return AQUEC; if(id==='desac') return DESAC; return FORCA.find(e => e.id===id); }
+function pulado(ex){ return !!ex.maquina && S.liberada !== true; }
+function setsFeitos(s, ex){ return (s.sets[ex.id] || []).filter(Boolean).length; }
+function nSeries(s, ex){ return Math.max(ex.series, (s.sets[ex.id] || []).length); }
+function exFeito(s, ex){
+  if(ex.id==='aquec') return !!s.aquec;
+  if(ex.id==='desac') return !!s.desac;
+  return setsFeitos(s, ex) >= ex.series;
+}
+
+/* ========= Utilidades ========= */
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+let toastT = null;
+function toast(msg){
+  const r = document.getElementById('toast-root');
+  r.innerHTML = '<div class="toast" role="status">'+esc(msg)+'</div>';
+  clearTimeout(toastT); toastT = setTimeout(() => { r.innerHTML = ''; }, 2200);
+}
+let aba = 'treino';
+
+/* ========= Tela principal ========= */
+function render(){
+  const app = document.getElementById('app');
+  app.innerHTML = (aba === 'treino' ? telaTreino() : telaPlano()) + nav();
+}
+function nav(){
+  return '<nav class="nav" aria-label="Abas">'+
+    '<button data-act="aba" data-v="treino" class="'+(aba==='treino'?'on':'')+'"><span class="i">🏋️</span>Treino</button>'+
+    '<button data-act="aba" data-v="plano" class="'+(aba==='plano'?'on':'')+'"><span class="i">📅</span>Plano</button>'+
+  '</nav>';
+}
+function cardHoje(){
+  const p = planoHoje();
+  if(!p){
+    return '<div class="card today"><div class="eyebrow">Hoje</div>'+
+      '<p class="big">Treino A</p><p class="muted small">Quando chegar na academia para o primeiro treino, toque abaixo. O app passa a mostrar o que fazer em cada dia da semana.</p>'+
+      '<div class="row" style="margin-top:12px"><button class="btn pri" data-act="iniciar">Começar o plano hoje</button></div></div>';
+  }
+  if(p.antes) return '<div class="card today"><div class="eyebrow">Plano</div><p class="big">Começa em '+p.falta+' dia(s)</p></div>';
+  const extra = p.semana > 4
+    ? '<p class="small" style="margin-top:8px">As 4 semanas acabaram. Mande o resumo para o Hermes ajustar o próximo treino (Treino B).</p>'
+    : '<p class="small muted" style="margin-top:8px">'+esc(PROG[p.semana])+'</p>';
+  return '<div class="card today"><div class="eyebrow">Semana '+p.semana+' · Dia '+p.dSem+' · '+dataBR(iso())+'</div>'+
+    '<p class="big">'+esc(p.dia.titulo)+'</p><p class="muted">'+esc(p.dia.desc)+'</p>'+extra+'</div>';
+}
+function cardLiberacao(){
+  if(S.liberada === true){
+    return '<div class="okline">✓ Multiestação liberada para o seu peso. <button class="link" data-act="lib" data-v="null">mudar</button></div>';
+  }
+  const txt = '<p class="small" style="margin-top:4px">Pergunte na administração qual é o <b>peso máximo do usuário</b> da multiestação Movement W8 (tem o selo W8 na torre). A Movement não publica esse número para a W8; a W9, da mesma linha, aceita até 100 kg. Confira também a etiqueta do banco, da esteira e do elíptico.</p>';
+  if(S.liberada === false){
+    return '<div class="card alert"><h2>Multiestação ainda não liberada</h2>'+
+      '<p class="small">Hoje faça só os exercícios sem máquina (1, 5, 6 e 7) e complete com 20–30 min de esteira ou elíptico. Isso já é um treino válido.</p>'+txt+
+      '<div class="row" style="margin-top:10px"><button class="btn sm ok" data-act="lib" data-v="true">Confirmei: aguenta meu peso</button></div></div>';
+  }
+  return '<div class="card alert"><h2>Antes de usar a multiestação</h2>'+txt+
+    '<p class="small" style="margin-top:6px">Se o limite for menor que o seu peso, não use as estações da máquina.</p>'+
+    '<div class="row" style="margin-top:10px"><button class="btn sm ok" data-act="lib" data-v="true">Confirmei: aguenta meu peso</button>'+
+    '<button class="btn sm" data-act="lib" data-v="false">Ainda não sei</button></div></div>';
+}
+const CHECK = [
+  ['agua','Garrafa de água'],
+  ['comer','Comi algo leve antes (não treinar em jejum, sem energia)'],
+  ['tenis','Tênis fechado'],
+  ['bem','Estou bem hoje: sem enjoo, vômito, diarreia ou mal-estar']
+];
+function cardAntes(s){
+  const itens = CHECK.map(([k,l]) => '<button class="check'+(s.check[k]?' on':'')+'" data-act="check" data-v="'+k+'"><span class="box">'+(s.check[k]?'✓':'')+'</span><span class="lbl">'+esc(l)+'</span></button>').join('');
+  return '<details class="card"'+(Object.keys(s.check).length < CHECK.length ? ' open' : '')+'><summary>Antes de começar</summary>'+itens+
+    '<p class="small muted" style="margin-top:10px">Em dia de enjoo, vômito, diarreia ou mal-estar forte: não treine. Descanse e se hidrate.</p>'+
+    '<p class="small" style="margin-top:8px"><b>Pare na hora</b> se sentir tontura, dor ou pressão no peito, falta de ar fora do normal, palpitação forte, sensação de desmaio ou dor aguda em uma articulação.</p></details>';
+}
+function linhaEx(ex, i, s){
+  const feito = exFeito(s, ex), skip = pulado(ex);
+  let dots = '';
+  if(ex.series){
+    const arr = s.sets[ex.id] || [];
+    for(let k=0; k<nSeries(s, ex); k++) dots += '<span class="dot'+(arr[k]?' on':'')+'"></span>';
+    dots = '<div class="dots">'+dots+'</div>';
+  }
+  const thumb = ex.demo ? ex.demo[0] : (ex.demos ? ex.demos[0].img[0] : (ex.fotoOnde || ''));
+  const th = ex.svg ? '<div class="th" style="background:#0c0c0e;display:grid;place-items:center;font-size:2rem">🧱</div>' : '<div class="th"><img src="'+thumb+'" alt="" loading="lazy"></div>';
+  const tag = skip ? '<span class="chip warn">'+(S.liberada === false ? 'pular por enquanto' : 'confirmar limite antes')+'</span>' : '';
+  const marca = feito ? '✓' : (ex.id === 'aquec' ? '🚶' : ex.id === 'desac' ? '🧘' : i);
+  return '<button class="ex'+(feito?' done':'')+(skip?' skip':'')+'" data-act="abrir" data-v="'+ex.id+'">'+
+    '<span class="num">'+marca+'</span>'+th+
+    '<span class="info"><span class="nm">'+esc(ex.nome)+'</span><span class="ds" style="display:block">'+esc(ex.dose)+' · '+esc(ex.local)+'</span>'+tag+dots+'</span>'+
+    '<span class="chev">›</span></button>';
+}
+function telaTreino(){
+  const s = ler();
+  const cont = [AQUEC].concat(FORCA, [DESAC]).filter(e => exFeito(s, e)).length;
+  let h = '<div class="wrap"><div class="top"><div><div class="eyebrow">Meu Treino</div><h1>Treino A</h1>'+
+    '<p class="sub">45–55 min · '+cont+' de 9 feitos hoje</p></div></div>';
+  h += cardHoje() + cardLiberacao() + cardAntes(s);
+  h += '<div class="card"><p class="small"><b>Intensidade:</b> termine cada série sentindo que ainda daria para fazer 3–4 repetições boas. Nada até a falha.</p></div>';
+  h += '<div class="sec-title"><h2>1 · Aquecimento</h2></div>' + linhaEx(AQUEC, 1, s);
+  h += '<div class="sec-title"><h2>2 · Força</h2><span class="small muted">2 voltas</span></div>'+
+    '<p class="hint">Faça 2 voltas: passe uma vez por todos (série 1) e depois repita (série 2). Descanse 60–90 s entre um exercício e outro. Em cada aparelho, a primeira série é bem leve, de teste.</p>';
+  FORCA.forEach((ex, i) => { h += linhaEx(ex, i+1, s); });
+  if(S.liberada !== true) h += '<p class="hint">Sem a multiestação: no fim, faça mais 20–30 min de esteira ou elíptico.</p>';
+  h += '<div class="sec-title"><h2>3 · Desaceleração</h2></div>' + linhaEx(DESAC, 9, s);
+  h += cardFechar(s) + '</div>';
+  return h;
+}
+function cardFechar(s){
+  let esc10 = '';
+  for(let i=0; i<=10; i++) esc10 += '<button data-act="dor" data-v="'+i+'" class="'+(s.dor===i?'on':'')+'" aria-label="Dor '+i+'">'+i+'</button>';
+  return '<div class="sec-title"><h2>Fechar o dia</h2></div><div class="card">'+
+    '<p class="small muted">Depois do treino, registre e mande o resumo para o Hermes ajustar a próxima semana.</p>'+
+    '<label class="f" for="cardio">Minutos de cardio hoje (esteira, elíptico, quadra)</label>'+
+    '<input class="t" id="cardio" inputmode="numeric" data-in="cardio" value="'+esc(s.cardio)+'" placeholder="ex.: 30">'+
+    '<label class="f">Dor de 0 a 10 (0 = nenhuma)</label><div class="scale">'+esc10+'</div>'+
+    '<label class="f" for="onde">Onde doeu? (se doeu)</label>'+
+    '<input class="t" id="onde" data-in="onde" value="'+esc(s.onde)+'" placeholder="ex.: joelho direito na esteira">'+
+    '<label class="f" for="nota">Como foi</label>'+
+    '<textarea class="t" id="nota" data-in="nota" placeholder="ex.: puxada ficou leve, supino pesado">'+esc(s.nota)+'</textarea>'+
+    '<div class="row" style="margin-top:12px"><button class="btn pri" data-act="compartilhar">Enviar resumo</button><button class="btn" data-act="copiar">Copiar resumo</button></div></div>';
+}
+
+/* ========= Plano ========= */
+function telaPlano(){
+  const p = planoHoje();
+  let h = '<div class="wrap"><div class="top"><div><div class="eyebrow">Meu Treino</div><h1>Plano</h1><p class="sub">'+(p && !p.antes ? 'Semana '+p.semana+' · Dia '+p.dSem : 'Semana 1')+'</p></div></div>';
+  h += '<div class="card"><h2>A semana</h2><ul class="week">'+SEMANA.map((d, i) =>
+    '<li class="'+(p && !p.antes && p.dSem===i+1 ? 'hoje' : '')+'"><span class="d">Dia '+(i+1)+'</span><span><b>'+esc(d.titulo)+'</b><br><span class="muted small">'+esc(d.desc)+'</span></span></li>').join('')+'</ul></div>';
+  h += '<div class="card"><h2>Como progredir</h2><p class="small muted">Só avance se não houver dor nas articulações durante o treino nem no dia seguinte.</p><ul class="dot2 small">'+
+    [1,2,3,4].map(k => '<li>'+esc(PROG[k])+'</li>').join('')+'</ul>'+
+    '<p class="small" style="margin-top:8px"><b>Regra de carga:</b> quando fizer todas as repetições com técnica limpa e ainda sobrariam 3–4, suba a menor placa disponível ou o próximo par de halteres no treino seguinte.</p>'+
+    '<p class="small" style="margin-top:8px"><b>Quadra:</b> nada de correr nas 2 primeiras semanas. Use para caminhar em voltas e mudar de direção devagar. Corrida e pular corda entram depois, aos poucos.</p></div>';
+  h += '<div class="card"><h2>Quando parar</h2><p class="small">Pare na hora se sentir tontura, dor ou pressão no peito, falta de ar fora do normal, palpitação forte, sensação de desmaio, dor aguda em uma articulação ou vômito. Em dia de enjoo, diarreia ou mal-estar forte, troque o treino por descanso e hidratação.</p></div>';
+  h += '<div class="card"><h2>Multiestação</h2><p class="small">Situação: <b>'+(S.liberada===true?'liberada para o seu peso':S.liberada===false?'ainda não liberada':'não confirmada')+'</b></p>'+
+    '<div class="row" style="margin-top:10px"><button class="btn sm ok" data-act="lib" data-v="true">Liberada</button><button class="btn sm" data-act="lib" data-v="false">Não liberada</button></div></div>';
+  const dias = Object.keys(S.sessoes).sort().reverse().filter(d => temAlgo(S.sessoes[d]));
+  h += '<div class="card"><h2>Treinos registrados</h2>'+(dias.length ? '<ul class="hist">'+dias.slice(0, 14).map(d => {
+    const s = S.sessoes[d], n = [AQUEC].concat(FORCA, [DESAC]).filter(e => exFeito(s, e)).length;
+    return '<li><b>'+dataBR(d)+'</b> · '+n+' de 9 feitos'+(s.cardio ? ' · cardio '+esc(s.cardio)+' min' : '')+(s.dor != null ? ' · dor '+s.dor : '')+
+      ' <button class="link small" data-act="copiar" data-v="'+d+'">copiar</button></li>';
+  }).join('')+'</ul>' : '<p class="small muted">Nenhum ainda.</p>')+'</div>';
+  h += '<div class="card"><h2>Cópia de segurança</h2><p class="small muted">Os registros ficam só neste celular. De vez em quando, baixe uma cópia.</p>'+
+    '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="baixar">Baixar cópia</button><button class="btn sm" data-act="restaurar">Restaurar cópia</button></div>'+
+    (S.inicio ? '<p class="small muted" style="margin-top:10px">Plano começou em '+dataBR(S.inicio)+'. <button class="link small" data-act="zerarinicio">recomeçar a contagem</button></p>' : '')+'</div>';
+  h += '<p class="cred">Plano: conversa de 26/10 com o Hermes (Treino A e semana 1). Máquina: Movement W8, desenhos da placa da própria máquina. Fotos de demonstração: free-exercise-db (domínio público). Vídeos no YouTube: BlueFit/Leandro Twin, Jarles Dias, Praktika Academia e Smart Fit. Este app não substitui avaliação médica nem orientação presencial.</p></div>';
+  return h;
+}
+function temAlgo(s){
+  return s.aquec || s.desac || s.cardio || s.dor != null || s.nota || Object.values(s.sets).some(a => (a || []).some(Boolean));
+}
+
+/* ========= Detalhe do exercício ========= */
+let aberto = null;
+const ORDEM = ['aquec'].concat(FORCA.map(e => e.id), ['desac']);
+function abrir(id, push){
+  aberto = id;
+  if(push !== false) history.pushState({ex:id}, '', '#'+id);
+  renderSheet();
+  const sh = document.querySelector('.sheet'); if(sh) sh.scrollTop = 0;
+}
+function fechar(){ aberto = null; document.getElementById('sheet-root').innerHTML = ''; render(); }
+function flip(imgs, tag, nota){
+  return '<div class="flip" data-act="flip" role="img" aria-label="Demonstração: início e fim do movimento">'+
+    '<img class="f0" src="'+imgs[0]+'" alt="" loading="lazy"><img class="f1" src="'+imgs[1]+'" alt="" loading="lazy">'+
+    '<span class="tag">início ↔ fim · toque para pausar</span>'+(tag ? '<span class="tag2">'+esc(tag)+'</span>' : '')+'</div>'+
+    (nota ? '<p class="small muted" style="margin-top:6px">'+esc(nota)+'</p>' : '');
+}
+function svgPrancha(){
+  return '<svg class="plank" viewBox="0 0 320 210" role="img" aria-label="Prancha inclinada: antebraços na parede e corpo reto">'+
+    '<rect x="262" y="8" width="16" height="190" fill="#4a4a52"/><line x1="0" y1="198" x2="320" y2="198" stroke="#4a4a52" stroke-width="4"/>'+
+    '<line x1="102" y1="170" x2="222" y2="72" stroke="#7a7a82" stroke-width="2" stroke-dasharray="6 6"/>'+
+    '<line x1="112" y1="194" x2="214" y2="104" stroke="#ff7a1a" stroke-width="16" stroke-linecap="round"/>'+
+    '<circle cx="236" cy="88" r="14" fill="#ff7a1a"/>'+
+    '<polyline points="214,104 254,104 254,66" fill="none" stroke="#ffb27a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<line x1="112" y1="194" x2="96" y2="196" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round"/>'+
+    '<text x="62" y="124" fill="#cfcac2" font-size="13" font-family="system-ui,sans-serif">corpo reto</text>'+
+    '<text x="62" y="66" fill="#cfcac2" font-size="13" font-family="system-ui,sans-serif">antebraços na parede →</text>'+
+  '</svg>';
+}
+function blocoVideo(chave){
+  const v = VID[chave]; if(!v) return '';
+  return '<div data-video="'+chave+'"><button class="vbtn" data-act="video" data-v="'+chave+'">▶ Ver vídeo curto <span class="small muted">(precisa de internet)</span></button>'+
+    '<p class="cred">Vídeo: '+esc(v.canal)+' (YouTube)</p></div>';
+}
+function renderSheet(){
+  const ex = exPorId(aberto); if(!ex) return;
+  const s = ler();
+  const idx = ORDEM.indexOf(ex.id);
+  const prev = ORDEM[idx-1], prox = ORDEM[idx+1];
+  let h = '<div class="sheet" role="dialog" aria-label="'+esc(ex.nome)+'"><div class="bar">'+
+    '<button class="btn sm" data-act="voltar">← Voltar</button><span class="pos">'+(idx+1)+' de '+ORDEM.length+'</span>'+
+    '<span class="row">'+(prev ? '<button class="btn sm" data-act="ir" data-v="'+prev+'" aria-label="Anterior">‹</button>' : '')+
+    (prox ? '<button class="btn sm" data-act="ir" data-v="'+prox+'" aria-label="Próximo">›</button>' : '')+'</span></div><div class="in">';
+  h += '<div class="eyebrow">'+esc(ex.local)+'</div><h1>'+esc(ex.nome)+'</h1>'+
+    '<div class="row"><span class="chip acc">'+esc(ex.dose)+'</span>'+(ex.series ? '<span class="chip">descanso 60–90 s</span>' : '')+(ex.maquina ? '<span class="chip">multiestação W8</span>' : '')+'</div>';
+  if(ex.maquina && S.liberada !== true){
+    h += '<div class="warnline"><b>Só depois de confirmar</b> que a W8 aguenta o seu peso. Até lá, pule este exercício e faça mais cardio no fim. <button class="link" data-act="lib" data-v="true">Já confirmei</button></div>';
+  }
+  if(ex.intro) h += '<p style="margin-top:12px">'+esc(ex.intro)+'</p>';
+  // Onde, na sua academia
+  if(ex.foto){
+    h += '<div class="blk"><h2>Na sua máquina</h2><p>'+esc(ex.onde)+'</p>'+
+      '<div class="ph tall" style="margin-top:10px"><img src="'+ex.foto+'" alt="Foto da sua multiestação com marcações" loading="lazy"></div>'+
+      '<ul class="legend">'+ex.legenda.map((l, i) => '<li><span class="n">'+(i+1)+'</span><span>'+esc(l)+'</span></li>').join('')+'</ul>'+
+      (ex.placa ? '<div class="placa"><img src="'+ex.placa+'" alt="Desenho da placa da máquina" loading="lazy"><p>Este é o desenho da <b>placa da sua máquina</b> para este exercício. Confira a posição antes de sentar.</p></div>' : '')+'</div>';
+  } else if(ex.onde){
+    h += '<div class="blk"><h2>Onde</h2><p>'+esc(ex.onde)+'</p>'+
+      (ex.fotoOnde ? '<div class="ph'+(ex.fotoOndeTall ? ' tall' : '')+'" style="margin-top:10px"><img src="'+ex.fotoOnde+'" alt="Foto do local na sua academia" loading="lazy"'+(ex.fotoOndeTall ? ' style="max-height:46vh"' : '')+'></div>' : '')+'</div>';
+  }
+  if(ex.ajuste) h += '<div class="blk"><h2>Antes de começar</h2><ul class="dot2">'+ex.ajuste.map(a => '<li>'+esc(a)+'</li>').join('')+'</ul></div>';
+  // Como fazer
+  h += '<div class="blk"><h2>Como fazer</h2>';
+  if(ex.demo) h += flip(ex.demo, '', ex.demoNota);
+  if(ex.demos) h += '<div class="two">'+ex.demos.map(d => flip(d.img, d.tag, '')).join('')+'</div>';
+  if(ex.svg) h += '<div class="ph">'+svgPrancha()+'</div>';
+  h += '<ol class="steps">'+ex.passos.map(p => '<li>'+esc(p)+'</li>').join('')+'</ol>';
+  if(ex.passosB) h += '<p style="margin-top:10px"><b>'+esc(ex.passosB.titulo)+'</b></p><ul class="dot2">'+ex.passosB.itens.map(p => '<li>'+esc(p)+'</li>').join('')+'</ul>';
+  h += '</div>';
+  if(ex.erros) h += '<div class="blk"><h2>Evite</h2><ul class="err">'+ex.erros.map(e => '<li>'+esc(e)+'</li>').join('')+'</ul>'+
+    (ex.aviso ? '<div class="warnline">'+esc(ex.aviso)+'</div>' : '')+'</div>';
+  // Vídeo
+  const vids = ex.videos || (ex.video ? [ex.video] : []);
+  if(vids.length) h += '<div class="blk"><h2>Vídeo</h2>'+vids.map(blocoVideo).join('<div style="height:10px"></div>')+'</div>';
+  // Registro
+  h += '<div class="blk"><h2>Registrar</h2>';
+  if(ex.series){
+    const arr = s.sets[ex.id] || [];
+    let b = '';
+    for(let k=0; k<nSeries(s, ex); k++) b += '<button class="setb'+(arr[k]?' on':'')+'" data-act="set" data-v="'+k+'">'+(arr[k] ? '✓ ' : '')+'Série '+(k+1)+'</button>';
+    h += '<div class="sets">'+b+'</div><div class="row" style="margin-top:8px"><button class="btn sm" data-act="maisserie">+ série</button>'+
+      (nSeries(s, ex) > ex.series ? '<button class="btn sm" data-act="menosserie">− série</button>' : '')+'</div>';
+    const ult = S.ultima[ex.id];
+    h += '<label class="f" for="carga">'+(ex.hold ? 'Tempo que aguentou' : 'Carga usada')+'</label>'+
+      '<input class="t" id="carga" data-in="carga" data-ex="'+ex.id+'" value="'+esc(s.carga[ex.id] || '')+'" placeholder="'+esc(ex.carga || '')+'">'+
+      (ult && !s.carga[ex.id] ? '<p class="small muted" style="margin-top:6px">Última vez: '+esc(ult)+'</p>' : '');
+    h += '<div class="rest">'+(ex.hold ? '<button class="btn pri" data-act="timer" data-v="'+ex.hold+'" data-l="Segure a prancha">⏱ Segurar '+ex.hold+' s</button>' : '')+
+      '<button class="btn'+(ex.hold ? '' : ' pri')+'" data-act="timer" data-v="75" data-l="Descanso">⏱ Descansar 75 s</button>'+
+      '<button class="btn sm" data-act="timer" data-v="60" data-l="Descanso">60 s</button><button class="btn sm" data-act="timer" data-v="90" data-l="Descanso">90 s</button></div>';
+  } else {
+    const feito = ex.id === 'aquec' ? s.aquec : s.desac;
+    h += '<button class="btn full '+(feito ? 'ok' : 'pri')+'" data-act="feito">'+(feito ? '✓ Feito' : 'Marcar como feito')+'</button>';
+    if(ex.timer) h += '<div class="rest"><button class="btn" data-act="timer" data-v="'+ex.timer+'" data-l="'+esc(ex.nome)+'">⏱ '+(ex.timer >= 60 ? (ex.timer/60)+' min' : ex.timer+' s')+'</button></div>';
+  }
+  h += '</div>';
+  if(prox){
+    const nx = exPorId(prox);
+    h += '<div class="next"><button class="btn full" data-act="ir" data-v="'+prox+'">Próximo: '+esc(nx.nome)+' →</button></div>';
+  } else {
+    h += '<div class="next"><button class="btn full pri" data-act="voltar">Terminar e registrar o dia</button></div>';
+  }
+  h += '</div></div>';
+  document.getElementById('sheet-root').innerHTML = h;
+}
+
+/* ========= Cronômetro ========= */
+let T = null, audioCtx = null, wake = null;
+function bip(){
+  try{
+    if(!audioCtx) return;
+    [0, .35, .7].forEach(t => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
+      const t0 = audioCtx.currentTime + t;
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.35, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .25);
+      o.start(t0); o.stop(t0 + .3);
+    });
+  }catch(e){}
+}
+async function pedirWake(){ try{ if('wakeLock' in navigator && !wake) wake = await navigator.wakeLock.request('screen'); }catch(e){} }
+function soltarWake(){ try{ if(wake){ wake.release(); wake = null; } }catch(e){} }
+function iniciarTimer(seg, label){
+  try{ if(!audioCtx){ const AC = window.AudioContext || window.webkitAudioContext; if(AC) audioCtx = new AC(); } if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); }catch(e){}
+  if(T && T.h) clearTimeout(T.h);
+  T = {fim: Date.now() + seg*1000, total: seg, label: label, acabou: false};
+  pedirWake(); tick();
+}
+function ajustar(d){ if(!T || T.acabou) return; T.fim += d*1000; T.total = Math.max(T.total, Math.ceil((T.fim - Date.now())/1000)); tick(); }
+function pararTimer(){ if(T && T.h) clearTimeout(T.h); T = null; soltarWake(); document.getElementById('timer-root').innerHTML = ''; }
+function tick(){
+  if(!T) return;
+  clearTimeout(T.h);
+  const resta = Math.max(0, Math.ceil((T.fim - Date.now())/1000));
+  const r = document.getElementById('timer-root');
+  if(resta <= 0 && !T.acabou){
+    T.acabou = true; bip();
+    try{ navigator.vibrate && navigator.vibrate([250,120,250,120,400]); }catch(e){}
+    soltarWake();
+    T.h = setTimeout(pararTimer, 6000);
+  }
+  if(T.acabou){
+    r.innerHTML = '<div class="timer fim" role="timer"><div class="tt"><div class="tl">'+esc(T.label)+'</div><div class="tv">Pronto!</div></div><button class="btn sm ok" data-act="fechartimer">OK</button></div>';
+    return;
+  }
+  const mm = Math.floor(resta/60), ss = resta % 60;
+  const pct = Math.max(0, Math.min(100, 100 * resta / T.total));
+  r.innerHTML = '<div class="timer" role="timer"><div class="tt"><div class="tl">'+esc(T.label)+'</div><div class="tv">'+mm+':'+z(ss)+'</div><div class="prog"><i style="width:'+pct+'%"></i></div></div>'+
+    '<button class="btn sm" data-act="mais15">+15</button><button class="btn sm" data-act="fechartimer">Pular</button></div>';
+  T.h = setTimeout(tick, 250);
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && T){ if(!T.acabou) pedirWake(); tick(); } });
+
+/* ========= Resumo ========= */
+function resumo(d){
+  d = d || iso();
+  const s = ler(d), p = S.inicio ? planoDoDia(d) : null;
+  const L = ['Meu Treino — '+dataBR(d)+(p ? ' (Semana '+p.semana+' · Dia '+p.dSem+' · '+p.dia.titulo+')' : '')];
+  L.push('Multiestação: '+(S.liberada===true?'liberada':S.liberada===false?'não liberada':'não confirmada'));
+  L.push('Aquecimento: '+(s.aquec ? 'feito' : '—'));
+  FORCA.forEach((ex, i) => {
+    const f = setsFeitos(s, ex), n = nSeries(s, ex);
+    let t = (i+1)+'. '+ex.nome+': '+(pulado(ex) && !f ? 'pulado' : f+'/'+n+' séries');
+    if(s.carga[ex.id]) t += ' · '+(ex.hold ? 'tempo' : 'carga')+': '+s.carga[ex.id];
+    L.push(t);
+  });
+  L.push('Desaceleração: '+(s.desac ? 'feita' : '—'));
+  if(s.cardio) L.push('Cardio: '+s.cardio+' min');
+  L.push('Dor (0–10): '+(s.dor == null ? '—' : s.dor)+(s.onde ? ' · '+s.onde : ''));
+  if(s.nota) L.push('Nota: '+s.nota);
+  return L.join('\n');
+}
+function planoDoDia(d){
+  const dias = Math.round((fromIso(d) - fromIso(S.inicio)) / 86400000);
+  if(dias < 0) return null;
+  const n = dias + 1, semana = Math.ceil(n/7), dSem = ((n-1)%7)+1;
+  return {semana, dSem, dia:SEMANA[dSem-1]};
+}
+function copiar(txt){
+  const ok = () => toast('Resumo copiado');
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(ok).catch(() => copiarManual(txt)); }
+  else copiarManual(txt);
+}
+function copiarManual(txt){
+  const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('Resumo copiado'); }catch(e){ prompt('Copie o resumo:', txt); }
+  ta.remove();
+}
+
+/* ========= Eventos ========= */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]'); if(!b) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  if(a === 'aba'){ aba = v; render(); window.scrollTo(0, 0); return; }
+  if(a === 'abrir'){ abrir(v); return; }
+  if(a === 'ir'){ aberto = v; history.replaceState({ex:v}, '', '#'+v); renderSheet(); const sh = document.querySelector('.sheet'); if(sh) sh.scrollTop = 0; return; }
+  if(a === 'voltar'){ if(history.state && history.state.ex) history.back(); else fechar(); return; }
+  if(a === 'iniciar'){
+    if(!confirm('Marcar hoje ('+dataBR(iso())+') como Dia 1 do plano, dia de Treino A?')) return;
+    S.inicio = iso(); save(); render(); toast('Plano começou hoje: Dia 1'); return;
+  }
+  if(a === 'zerarinicio'){ if(confirm('Recomeçar a contagem do plano a partir de hoje?')){ S.inicio = iso(); save(); render(); } return; }
+  if(a === 'lib'){ S.liberada = v === 'true' ? true : v === 'false' ? false : null; save(); render(); if(aberto) renderSheet(); return; }
+  if(a === 'check'){ const s = escrever(); s.check[v] = !s.check[v]; if(!s.check[v]) delete s.check[v]; save(); render(); return; }
+  if(a === 'dor'){ const s = escrever(); const n = Number(v); s.dor = s.dor === n ? null : n; save(); render(); return; }
+  if(a === 'set'){
+    const ex = exPorId(aberto), s = escrever(), k = Number(v);
+    const arr = s.sets[ex.id] || (s.sets[ex.id] = []);
+    while(arr.length < nSeries(s, ex)) arr.push(false);
+    arr[k] = !arr[k]; save(); renderSheet();
+    if(arr[k] && !ex.hold && arr.filter(Boolean).length < arr.length) iniciarTimer(75, 'Descanso · '+ex.nome);
+    return;
+  }
+  if(a === 'maisserie'){ const ex = exPorId(aberto), s = escrever(); const arr = s.sets[ex.id] || (s.sets[ex.id] = []); while(arr.length < nSeries(s, ex)) arr.push(false); arr.push(false); save(); renderSheet(); return; }
+  if(a === 'menosserie'){ const ex = exPorId(aberto), s = escrever(); const arr = s.sets[ex.id] || []; if(arr.length > ex.series) arr.pop(); save(); renderSheet(); return; }
+  if(a === 'feito'){ const s = escrever(); if(aberto === 'aquec') s.aquec = !s.aquec; else s.desac = !s.desac; save(); renderSheet(); return; }
+  if(a === 'timer'){ iniciarTimer(Number(v), b.dataset.l || 'Descanso'); return; }
+  if(a === 'mais15'){ ajustar(15); return; }
+  if(a === 'fechartimer'){ pararTimer(); return; }
+  if(a === 'flip'){ b.classList.toggle('paused'); return; }
+  if(a === 'video'){
+    const vd = VID[v], box = b.closest('[data-video]');
+    box.innerHTML = '<div class="video '+(vd.v ? 'v' : 'h')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+vd.id+'?rel=0&playsinline=1&autoplay=1&mute=1&loop=1&playlist='+vd.id+'" title="Vídeo do exercício" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'+
+      '<p class="cred">Vídeo: '+esc(vd.canal)+' · sem som no início; toque no vídeo para ativar o som. <a class="link" href="https://www.youtube.com/watch?v='+vd.id+'" target="_blank" rel="noopener">Abrir no YouTube</a></p>';
+    return;
+  }
+  if(a === 'copiar'){ copiar(resumo(v)); return; }
+  if(a === 'compartilhar'){
+    const txt = resumo();
+    if(navigator.share){ navigator.share({text: txt}).catch(() => {}); } else copiar(txt);
+    return;
+  }
+  if(a === 'baixar'){
+    const blob = new Blob([JSON.stringify(S, null, 1)], {type:'application/json'});
+    const el = document.createElement('a'); el.href = URL.createObjectURL(blob); el.download = 'meu-treino-'+iso()+'.json';
+    document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(el.href), 4000);
+    return;
+  }
+  if(a === 'restaurar'){ document.getElementById('arquivo').click(); return; }
+});
+document.addEventListener('input', ev => {
+  const el = ev.target; const k = el.dataset && el.dataset.in; if(!k) return;
+  const s = escrever();
+  if(k === 'carga'){ s.carga[el.dataset.ex] = el.value; if(el.value.trim()) S.ultima[el.dataset.ex] = el.value.trim(); }
+  else s[k] = el.value;
+  save();
+});
+document.getElementById('arquivo').addEventListener('change', ev => {
+  const f = ev.target.files && ev.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if(!d || typeof d !== 'object' || !d.sessoes) throw new Error('formato');
+      localStorage.setItem(KEY+'-antes-de-restaurar-'+Date.now(), JSON.stringify(S));
+      S = Object.assign(VAZIO(), d); save(); render(); toast('Cópia restaurada');
+    }catch(e){ toast('Arquivo inválido'); }
+    ev.target.value = '';
+  };
+  r.readAsText(f);
+});
+window.addEventListener('popstate', ev => {
+  const id = ev.state && ev.state.ex;
+  if(id && exPorId(id)){ aberto = id; renderSheet(); }
+  else if(aberto){ fechar(); }
+});
+setInterval(() => {
+  document.querySelectorAll('.flip:not(.paused)').forEach(f => f.classList.toggle('alt'));
+}, 1300);
+
+/* ========= Início ========= */
+render();
+const h0 = location.hash.slice(1);
+if(h0 && exPorId(h0)){ history.replaceState(null, '', location.pathname); abrir(h0); }
+if('serviceWorker' in navigator && location.protocol === 'https:'){
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
